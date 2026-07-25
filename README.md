@@ -12,11 +12,11 @@ Folder-backed replication study for [replicateEverything](https://github.com/rep
 
 This repo avoids copying author code when scripts can run unchanged from a Dataverse cache:
 
-1. **`access_deposit`** — downloads full Dataverse archive (`format=original`), unzips to `outputs/deposit/`, verifies manifest paths, then **prunes** everything else (PDFs, HTML, study-3 data, etc.)
+1. **`access_deposit`** — Pattern C: currently `fetch: archive_original` then prune to manifest paths. **Justified** because author `scripts/recodes_*.R` expect deposit-relative `data/*.csv` and the committed manifest lacks file `id`s. Preferred next step: add Dataverse file ids to `manifest/dataverse_files.csv` and switch to surgical per-file downloads (package `access_dataverse_deposit_manifest_files()`) — do **not** keep the full zip once ids are wired.
 2. **`prep_studies`** — `setwd()` on deposit; sources unedited `scripts/recodes_*.R` (expects `data/*.csv`)
 3. **Tables** — thin `code/tables/tab_N.R` wrappers
 
-The manifest lists **required paths** for the current phase (`mvp`: five study CSVs + two recode scripts; `meta`: ReadMe and Replication.Rmd for reference). After verify, unlisted files are removed — not per-file download ids. Never fetch `.tab` exports when the original archive has CSV and scripts.
+The manifest lists **required paths** for the current phase (`mvp`: five study CSVs + two recode scripts; `meta`: ReadMe and Replication.Rmd for reference). After verify, unlisted files are removed. Never fetch `.tab` exports when originals are CSV/scripts.
 
 ## Run
 
