@@ -5,6 +5,7 @@ paper:
   journal: American Political Science Review
   year: 2026
   authors: "Velez, Yamil Ricardo, Liu, Patrick, Clifford, Scott"
+  source_repository: https://dataverse.harvard.edu/dataset.xhtml?persistentId=doi:10.7910/DVN/BZOCDJ
   dependencies:
     - dataverse
     - httr
