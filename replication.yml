@@ -129,8 +129,10 @@ steps:
       - outputs/prep_studies/studies.rds
     data: outputs/prep_studies/studies.rds
     outputs:
-      - outputs/tab_3/tab_3_benchmarks.csv
+      # HTML first: Display/bake primary sink. Benchmarks CSV is a side product
+      # written by make_tab_3 for substantive checks (still under outputs/tab_3/).
       - outputs/tab_3.html
+      - outputs/tab_3/tab_3_benchmarks.csv
 
   - id: tab_3_format
     type: format
