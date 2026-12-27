@@ -8,6 +8,17 @@ Folder-backed replication study for [replicateEverything](https://github.com/rep
 | **Dataverse DOI** | [10.7910/DVN/BZOCDJ](https://doi.org/10.7910/DVN/BZOCDJ) |
 | **Engine** | R (author `Replication.Rmd` on Dataverse) |
 
+## Run
+
+From this study folder. Display uses baked files in `outputs/` (for example `outputs/tab_1.html`):
+
+```r
+library(replicateEverything)
+run_replication("local", "tab_1", format = TRUE)
+```
+
+Fresh clone: use `given = "nothing"` so `access_deposit` runs before tables.
+
 ## Lightweight layout
 
 This repo avoids copying author code when scripts can run unchanged from a Dataverse cache:
@@ -18,23 +29,13 @@ This repo avoids copying author code when scripts can run unchanged from a Datav
 
 The manifest lists **required paths** for the current phase (`mvp`: five study CSVs + two recode scripts; `meta`: ReadMe and Replication.Rmd for reference). After verify, unlisted files are removed. Never fetch `.tab` exports when originals are CSV/scripts.
 
-## Run
+## Fresh clone
 
 ```r
-options(
-  replicateEverything.study_folders_root = "<monorepo>",
-  replicateEverything.registry_root = "<monorepo>/registry"
-)
-run_replication(
-  "10.1017/S0003055426101622",
-  "tab_1",
-  given = "nothing",
-  format = TRUE,
-  install_deps = TRUE
-)
+run_replication("local", "tab_1", given = "nothing", format = TRUE, install_deps = TRUE)
 ```
 
-Fresh clone: use `given = "nothing"` so `access_deposit` runs before tables.
+Maintainer monorepo options (`registry_root`, `study_folders_root`) are only needed when resolving this study from outside the folder.
 
 ## Scope
 
