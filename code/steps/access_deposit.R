@@ -1,7 +1,7 @@
 # Fetch Harvard Dataverse deposit — full original-format archive, unzip, verify, prune.
 # Paper: 10.1017/S0003055426101622 | Dataverse: 10.7910/DVN/BZOCDJ
 
-source("../helpers/dataverse_deposit.R")
+source("code/helpers/dataverse_deposit.R")
 
 make_access_deposit <- function(phase = "mvp") {
   cfg <- read_dataverse_config()

@@ -1,6 +1,6 @@
 # Source unedited author recodes from outputs/deposit/ (expects data/*.csv layout).
 
-source("../helpers/dataverse_deposit.R")
+source("code/helpers/dataverse_deposit.R")
 
 make_prep_studies <- function() {
   load_velez_packages()

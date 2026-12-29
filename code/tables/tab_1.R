@@ -4,7 +4,7 @@
 # Upstream prep (not re-run here): prep_studies → outputs/prep_studies/studies.rds
 # Live Run / Display assume that prep product already exists (or is built via the DAG).
 
-source("../helpers/study_inputs.R")
+source("code/helpers/study_inputs.R")
 
 make_tab_1 <- function(data) {
   load_velez_packages()
